@@ -5,6 +5,7 @@
     "pgProducts",
     "pgCustomers",
     "pgRegions",
+    "pgDefinitions",
     "pgProductDetail",
     "pgRegionDetail",
     "pgTipTrend"

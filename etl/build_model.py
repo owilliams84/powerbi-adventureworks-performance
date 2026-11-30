@@ -18,6 +18,9 @@ import sys
 import time
 from pathlib import Path
 
+import milestone_dictionary
+from dictionary_config import DICTIONARY
+
 import milestone_pbir as mb
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -828,6 +831,9 @@ def main() -> None:
   "metadata": {{"type": "SemanticModel", "displayName": "{NAME}"}},
   "config": {{"version": "2.0", "logicalId": "{tag('platform', 'model')}"}}
 }}""")
+    # The Metric definitions page: descriptions for every measure, three calculated tables over
+    # the model's own metadata, and the page's measure table. Last, so it sees everything.
+    milestone_dictionary.install_model(DEFN, DICTIONARY, lambda *p: tag("dictionary", *p))
     print(f"{len(tables)} tables, {sum(len(s['columns']) for s in TABLES.values())} columns, "
           f"{len(specs)} measures, {len(RELATIONSHIPS)} relationships -> {MODEL.name}")
 

@@ -20,3 +20,7 @@ ref table 'Line Size'
 ref table 'Sales Order'
 ref table Sales
 ref table Metrics
+ref table 'Model Dictionary'
+ref table 'Model Code'
+ref table 'Model Lineage'
+ref table 'Dictionary Metrics'

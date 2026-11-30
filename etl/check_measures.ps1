@@ -8,7 +8,7 @@ $tmdl = Get-Content (Join-Path $root "AdventureWorks Performance.SemanticModel\d
 $names = $tmdl | Where-Object { $_ -match "^\tmeasure ('([^']+)'|(\S+)) =" } | ForEach-Object { if ($Matches[2]) { $Matches[2] } else { $Matches[3] } }
 $msmdsrv = Get-CimInstance Win32_Process -Filter "Name='msmdsrv.exe'"
 $port = (Get-NetTCPConnection -State Listen -OwningProcess $msmdsrv[0].ProcessId | Where-Object { $_.LocalAddress -eq "127.0.0.1" } | Select-Object -First 1).LocalPort
-$pkg = (Get-AppxPackage -Name "*PowerBIDesktop*").InstallLocation
+$pkg = (Get-AppxPackage -Name "Microsoft.MicrosoftPowerBIDesktop").InstallLocation
 [void][Reflection.Assembly]::LoadFrom((Join-Path $pkg "bin\Microsoft.PowerBI.AdomdClient.dll"))
 $probe = New-Object Microsoft.AnalysisServices.AdomdClient.AdomdConnection("Data Source=localhost:$port"); $probe.Open()
 $c = $probe.CreateCommand(); $c.CommandText = "SELECT [CATALOG_NAME] FROM `$SYSTEM.DBSCHEMA_CATALOGS"; $r = $c.ExecuteReader(); [void]$r.Read(); $cat = $r.GetString(0); $r.Close(); $probe.Close()

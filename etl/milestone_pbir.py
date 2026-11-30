@@ -8,7 +8,8 @@ Two halves:
 
 * Report (PBIR): the expression envelope, container chrome, and the visuals every page reuses -
   masthead, dynamic text, SVG image cards, button slicers, dropdowns, bookmark buttons, the
-  filter panel with its two bookmarks, charts' axes and pivot-table formatting.
+  filter panel with its two bookmarks, drill-through pages with a Back button, report-tooltip
+  pages, charts' axes and pivot-table formatting.
 * Model (DAX + TMDL): SVG building blocks (card frame, ring, diverging bar, encoding), a
   two-direction rank measure, and writers for a measure table, a disconnected toggle table and
   the model.tmdl ref lines.
@@ -25,7 +26,8 @@ from pathlib import Path
 
 import milestone_icons
 
-VERSION = "1.2.0"  # 1.2.0: card() takes an icon from milestone_icons, drawn left of the value
+VERSION = "1.3.0"  # 1.3.0: drill_page, back_button, tooltip_page, set_report_tooltip (AdventureWorks)
+# 1.2.0: card() takes an icon from milestone_icons, drawn left of the value
 
 # --------------------------------------------------------------------------------------------
 # Tokens
@@ -439,6 +441,76 @@ def toggle_bookmarks(page_name: str, prefix: str, display: str, targets: list[di
 
 def bookmarks_metadata(bookmarks: list[dict]) -> dict:
     return {"$schema": BOOKMARKS_METADATA_SCHEMA, "items": [{"name": b["name"]} for b in bookmarks]}
+
+
+# ---- drill-through and report tooltips ---------------------------------------------------
+
+
+def _slug(page_name: str) -> str:
+    return page_name[2:] if page_name.startswith("pg") else page_name
+
+
+def drill_page(name: str, display: str, fields: list[tuple[str, str, object]], *,
+               accepts_filter_context: str | None = "None") -> dict:
+    """A drill-through page, hidden from the page tabs.
+
+    fields: (table, column, default) per drill field; default is the value the page opens on
+    when it is not reached by a drill (for screenshots), or None for no default. Each field is a
+    page filter with howCreated Drillthrough plus a pageBinding parameter bound to it. Power BI
+    offers the drill on any visual carrying ANY ONE of the fields, and drilling clears the others.
+
+    accepts_filter_context "None": only the drilled field comes across, so the page's own synced
+    slicers keep every tile (with the default "keep all filters" the source page's slicer values
+    arrive as page filters and cut each slicer to one tile). Pass None to leave Power BI's
+    default. See references/traps.md, "Drill-through and report tooltips".
+    """
+    slug = _slug(name)
+    pg = page(name, display)
+    pg["visibility"] = "HiddenInViewMode"
+    filters, params = [], []
+    for i, (table, col, default) in enumerate(fields):
+        fname = f"fDrill{slug}{i}"
+        f = categorical_filter(fname, table, col, [default])
+        if default is None:
+            del f["filter"]
+        f["howCreated"] = "Drillthrough"
+        filters.append(f)
+        params.append({"name": f"Param_{fname}", "boundFilter": fname, "fieldExpr": f["field"]})
+    pg["filterConfig"] = {"filters": filters}
+    pg["pageBinding"] = {"name": f"Pod{slug}", "type": "Drillthrough", "parameters": params}
+    if accepts_filter_context is not None:
+        pg["pageBinding"]["acceptsFilterContext"] = accepts_filter_context
+    return pg
+
+
+def back_button(name, x, y, w, h, z, *, text: str = "‹  Back", fill: str | None = None,
+                text_colour: str | None = None, outline: str | None = None) -> dict:
+    """Back to the page a drill-through came from: white text on ink with a gold edge by
+    default. Ctrl+click in Desktop's edit mode, plain click in the Service."""
+    node = action_button(name, x, y, w, h, z, text, None, fill=fill or INK,
+                         text_colour=text_colour or CARD, outline=outline or GOLD)
+    node["visual"]["visualContainerObjects"]["visualLink"] = obj(show=lit(True), type=lit("Back"))
+    return node
+
+
+def tooltip_page(name: str, display: str, *, w: int = 320, h: int = 240,
+                 background: str | None = None) -> dict:
+    """A report-tooltip page (type Tooltip, hidden, w x h, CARD background). Point source visuals
+    at it with set_report_tooltip(). It sees the source page's slicers, so a trend that should
+    ignore the selected year is one SVG measure that removes Date filters per point."""
+    pg = page(name, display)
+    pg.update(width=w, height=h, visibility="HiddenInViewMode", type="Tooltip",
+              displayOption="FitToPage")
+    pg["pageBinding"] = {"name": f"Pod{_slug(name)}", "type": "Tooltip", "parameters": []}
+    pg["objects"]["background"] = obj(color=colour(background or CARD), transparency=lit(0.0))
+    return pg
+
+
+def set_report_tooltip(node: dict, page_name: str) -> dict:
+    """Hovering this visual shows the tooltip page instead of the default field list."""
+    node["visual"]["visualContainerObjects"]["visualTooltip"] = obj(
+        show=lit(True), type=lit("Canvas"), section=lit(page_name))
+    return node
 
 
 def axis(gridlines=False, **extra) -> list:

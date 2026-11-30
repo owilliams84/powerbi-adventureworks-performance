@@ -19,6 +19,25 @@ the year and channel come across through the slicers' sync groups, so they can s
 Comparisons are fiscal year (July to June) on fiscal year. The data ends on 15 June 2020, so FY2020 is
 compared with FY2019 **to the same day**.
 
+## Metric definitions: the model documents itself
+
+![Metric definitions page](screenshots/08-metric-definitions.png)
+
+The fifth page on the rail is a data dictionary nobody maintains. Three calculated tables read the
+model's own metadata with `INFO.VIEW.MEASURES()` at refresh, so the page lists every measure with
+the description stored on it, its formula line by line, the measures it is built from and everything
+that calls it. It opens on `Sales PY`, the like-for-like prior fiscal year: fifteen lines, built
+from `Sales`, called by seven other measures.
+
+- 86 measures, all with a written description (58 had none before this page). The build fails on a
+  measure without one.
+- 119 calls from one measure to another, found in DAX by searching each formula for the other
+  names. The same parse written independently in Python finds the same 119.
+- The formula is split into one row per line (`PATHITEM` over the line breaks) because a formula in
+  a single cell cannot scroll.
+
+The page is a kit, `etl/milestone_dictionary.py`; the per-report part is `etl/definitions_config.py`.
+
 ## Build
 
 Everything is generated: close Power BI Desktop first, then

@@ -10,7 +10,7 @@ foreach ($proc in $msmdsrv) {
             Where-Object { $_.LocalAddress -eq "127.0.0.1" } | Select-Object -First 1
     if ($conn) { $port = $conn.LocalPort; break }
 }
-$pkg = (Get-AppxPackage -Name "*PowerBIDesktop*").InstallLocation
+$pkg = (Get-AppxPackage -Name "Microsoft.MicrosoftPowerBIDesktop").InstallLocation
 $adomd = @("Microsoft.PowerBI.AdomdClient.dll", "Microsoft.AnalysisServices.AdomdClient.dll") |
          ForEach-Object { Join-Path $pkg "bin\$_" } | Where-Object { Test-Path $_ } | Select-Object -First 1
 [void][Reflection.Assembly]::LoadFrom($adomd)

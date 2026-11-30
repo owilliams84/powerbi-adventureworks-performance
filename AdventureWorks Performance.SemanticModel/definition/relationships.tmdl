@@ -29,3 +29,7 @@ relationship 'Line Size to Sales'
 relationship 'Sales Order to Sales'
 	fromColumn: Sales.'Order ID'
 	toColumn: 'Sales Order'.'Order ID'
+
+relationship 'Model Dictionary to Model Code'
+	fromColumn: 'Model Code'.Item
+	toColumn: 'Model Dictionary'.Item

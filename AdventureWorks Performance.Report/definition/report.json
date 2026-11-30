@@ -74,6 +74,11 @@
           "type": "Image"
         },
         {
+          "name": "IconClipboardCheck.svg",
+          "path": "IconClipboardCheck.svg",
+          "type": "Image"
+        },
+        {
           "name": "IconGlobe.svg",
           "path": "IconGlobe.svg",
           "type": "Image"

@@ -23,7 +23,7 @@ BAND = (0x0A, 0x09, 0x17)
 PAGES = {"pgSummary": "01-executive-summary", "pgProducts": "02-products-and-margin",
          "pgCustomers": "03-customers-and-channels", "pgRegions": "04-regions-and-discounts",
          "pgProductDetail": "05-drill-product-detail", "pgRegionDetail": "06-drill-region-detail",
-         "pgTipTrend": "07-tooltip-trend"}
+         "pgTipTrend": "07-tooltip-trend", "pgDefinitions": "08-metric-definitions"}
 # The tooltip page has no brand band: find it by the gold rule along the top of its card. The
 # rule is drawn inside an SVG image, which Desktop renders lighter than #C9A227.
 GOLD = (195, 163, 66)

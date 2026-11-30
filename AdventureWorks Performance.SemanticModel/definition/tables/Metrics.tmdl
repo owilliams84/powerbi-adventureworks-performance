@@ -9,16 +9,19 @@ table Metrics
 		displayFolder: Base
 		lineageTag: 227cde79-3b43-5a4d-a600-c9ade6c637f8
 
+	/// Total product cost of the lines sold, in pounds.
 	measure Cost = SUM(Sales[Total Product Cost])
 		formatString: \£#,0
 		displayFolder: Base
 		lineageTag: 57a24b83-ba1e-5295-ba19-2af961b8bf3f
 
+	/// Sales less product cost.
 	measure 'Gross Profit' = [Sales] - [Cost]
 		formatString: \£#,0
 		displayFolder: Base
 		lineageTag: fd07362c-2b99-585a-b7e6-3097197cf073
 
+	/// Gross profit divided by sales.
 	measure 'Gross Margin %' = DIVIDE([Gross Profit], [Sales])
 		formatString: 0.0%
 		displayFolder: Base
@@ -30,6 +33,7 @@ table Metrics
 		displayFolder: Base
 		lineageTag: 640e405e-fdf6-5988-99b5-92a577844200
 
+	/// Quantity sold, summed over order lines.
 	measure Units = SUM(Sales[Quantity])
 		formatString: #,0
 		displayFolder: Base
@@ -41,16 +45,19 @@ table Metrics
 		displayFolder: Base
 		lineageTag: d37b7801-f9e2-53c7-9ee1-d9b92738346e
 
+	/// Sales divided by distinct orders.
 	measure 'Average Order Value' = DIVIDE([Sales], [Orders])
 		formatString: \£#,0
 		displayFolder: Base
 		lineageTag: 195ec4ee-0af5-5ac5-9437-586af5037954
 
+	/// Units divided by distinct orders.
 	measure 'Units per Order' = DIVIDE([Units], [Orders])
 		formatString: 0.0
 		displayFolder: Base
 		lineageTag: 09a81145-9817-5cde-bd1c-b7b632a15015
 
+	/// Sales divided by distinct buying accounts (internet customers plus resellers).
 	measure 'Sales per Customer' = DIVIDE([Sales], [Customers])
 		formatString: \£#,0
 		displayFolder: Base
@@ -68,6 +75,7 @@ table Metrics
 		displayFolder: Base
 		lineageTag: 5510c151-fbcf-532a-a390-89e41890bff3
 
+	/// Discount divided by list value: the share of the list price given away.
 	measure 'Discount Rate' = DIVIDE([Discount], [List Value])
 		formatString: 0.0%
 		displayFolder: Base
@@ -79,6 +87,7 @@ table Metrics
 		displayFolder: Base
 		lineageTag: 7486de99-52f4-58e4-acfe-33f3d54da17d
 
+	/// Sales on lines that carried any discount, divided by all sales.
 	measure 'Discounted Sales Share' = DIVIDE([Discounted Sales], [Sales])
 		formatString: 0.0%
 		displayFolder: Base
@@ -97,11 +106,13 @@ table Metrics
 		displayFolder: Base
 		lineageTag: b919b566-6c8b-5362-8c51-a58ca6c76f70
 
+	/// Sales divided by sales across both channels, ignoring any channel filter. Other filters still apply.
 	measure 'Sales Share of Channels' = DIVIDE([Sales], CALCULATE([Sales], REMOVEFILTERS(Channel)))
 		formatString: 0.0%
 		displayFolder: Base
 		lineageTag: 47e9a96e-7b3b-5927-bd7c-d964a59fd8d3
 
+	/// Sales divided by sales across every territory, ignoring any region, country or group filter. Other filters still apply.
 	measure 'Sales Share of Regions' = DIVIDE([Sales], CALCULATE([Sales], REMOVEFILTERS(Territory)))
 		formatString: 0.0%
 		displayFolder: Base
@@ -129,6 +140,7 @@ table Metrics
 		displayFolder: Prior year
 		lineageTag: bd90b26e-2b38-5df4-9204-6361bef5fc81
 
+	/// Gross profit in the prior fiscal year. For FY2020, which ends on 15 Jun, the prior year is cut at the same day of its fiscal year. Blank in the first year or when no single year is selected.
 	measure 'Gross Profit PY' =
 			VAR FY = SELECTEDVALUE('Date'[FY Sort])
 			VAR EndDate = CALCULATE(MAX(Sales[Order Date]), REMOVEFILTERS())
@@ -149,11 +161,13 @@ table Metrics
 		displayFolder: Prior year
 		lineageTag: bcc3f09a-3dd6-5ec4-ac41-4bc992047734
 
+	/// Prior-year gross profit divided by prior-year sales, on the same like-for-like cut as Sales PY. Blank in the first year.
 	measure 'Gross Margin % PY' = DIVIDE([Gross Profit PY], [Sales PY])
 		formatString: 0.0%
 		displayFolder: Prior year
 		lineageTag: cef1b288-43b8-5ecd-ab38-1b444b000f77
 
+	/// Distinct orders in the prior fiscal year, cut at the same day of the fiscal year when the year on screen is the one the data ends in. Blank in the first year.
 	measure 'Orders PY' =
 			VAR FY = SELECTEDVALUE('Date'[FY Sort])
 			VAR EndDate = CALCULATE(MAX(Sales[Order Date]), REMOVEFILTERS())
@@ -174,6 +188,7 @@ table Metrics
 		displayFolder: Prior year
 		lineageTag: 38fdcf12-484f-5b6b-8b02-bff87204cc4e
 
+	/// Distinct buying accounts in the prior fiscal year, cut at the same day of the fiscal year when the year on screen is the one the data ends in. Blank in the first year.
 	measure 'Customers PY' =
 			VAR FY = SELECTEDVALUE('Date'[FY Sort])
 			VAR EndDate = CALCULATE(MAX(Sales[Order Date]), REMOVEFILTERS())
@@ -194,16 +209,19 @@ table Metrics
 		displayFolder: Prior year
 		lineageTag: 3166997e-34e0-5f0c-97b7-9a23c950959b
 
+	/// Prior-year sales divided by prior-year orders, on the same like-for-like cut. Blank in the first year.
 	measure 'Average Order Value PY' = DIVIDE([Sales PY], [Orders PY])
 		formatString: \£#,0
 		displayFolder: Prior year
 		lineageTag: 0e16c791-115a-5c36-abee-be9cdfc758d7
 
+	/// Change in sales on the prior fiscal year, in pounds. Blank where there are no prior-year sales, including the first year.
 	measure 'Sales vs PY' = VAR P = [Sales PY] RETURN IF(NOT ISBLANK(P), [Sales] - P)
 		formatString: \£#,0
 		displayFolder: Prior year
 		lineageTag: 50162bc0-0b67-5cd9-bb4e-ddb1f86750b2
 
+	/// Change in sales on the prior fiscal year, divided by prior-year sales. Blank where there are no prior-year sales, including the first year.
 	measure 'Sales vs PY %' = VAR P = [Sales PY] RETURN IF(NOT ISBLANK(P), DIVIDE([Sales] - P, P))
 		formatString: 0.0%
 		displayFolder: Prior year
@@ -250,16 +268,19 @@ table Metrics
 		displayFolder: Customers
 		lineageTag: e7bf4a51-52b7-52e8-811f-26b7cff17c31
 
+	/// Customers less new customers: accounts that first ordered in an earlier fiscal year. Needs a single fiscal year on screen; without one it equals all customers.
 	measure 'Returning Customers' = [Customers] - [New Customers]
 		formatString: #,0
 		displayFolder: Customers
 		lineageTag: f049fa3c-faad-5ba4-99c8-e13fbe080040
 
+	/// New customers divided by all customers in the fiscal year on screen. Blank when no single year is selected.
 	measure 'New Customer Share' = DIVIDE([New Customers], [Customers])
 		formatString: 0.0%
 		displayFolder: Customers
 		lineageTag: 064109a3-b4ed-5b8f-9337-50a3586cd5b9
 
+	/// Sales to accounts whose first order was in a fiscal year before the one on screen. Zero rather than blank when there are none; blank when no single year is selected.
 	measure 'Sales from Returning Customers' =
 			VAR FY = SELECTEDVALUE('Date'[FY Sort])
 			RETURN
@@ -268,6 +289,7 @@ table Metrics
 		displayFolder: Customers
 		lineageTag: 6e32fbb0-7072-599e-b1a7-7c9f7ff7c4e7
 
+	/// Sales from returning customers divided by all sales in the fiscal year on screen.
 	measure 'Returning Sales Share' = DIVIDE([Sales from Returning Customers], [Sales])
 		formatString: 0.0%
 		displayFolder: Customers
@@ -288,6 +310,7 @@ table Metrics
 		displayFolder: Labels
 		lineageTag: fee22c13-c7bb-5dc5-a47e-fcaf04c205c0
 
+	/// The fiscal year on screen with its dates, such as 'FY2019 (Jul 2018 to Jun 2019)'. The year the data ends in shows the last order date instead of June. Blank when no single year is selected.
 	measure 'Period Label' =
 			VAR FY = SELECTEDVALUE('Date'[FY Sort])
 			VAR EndDate = CALCULATE(MAX(Sales[Order Date]), REMOVEFILTERS())
@@ -302,12 +325,14 @@ table Metrics
 		displayFolder: Labels
 		lineageTag: bda8cd76-9a8a-528f-b1fb-c38e677890c8
 
+	/// The channel in view as text: the channel's name followed by 'channel' when one is selected, otherwise 'both channels'.
 	measure 'Scope Label' =
 			VAR Ch = IF(HASONEVALUE(Channel[Channel]), SELECTEDVALUE(Channel[Channel]) & " channel", "both channels")
 			RETURN Ch
 		displayFolder: Labels
 		lineageTag: a953fcc5-4300-518f-981d-1ec9a577c9f3
 
+	/// Sentence under each page title: the period, the channel scope, sales, the change on the prior year, orders and gross margin. Follows the year and channel slicers.
 	measure 'Title Standfirst' =
 			VAR S = [Sales]
 			VAR P = [Sales PY]
@@ -325,6 +350,7 @@ table Metrics
 		displayFolder: Labels
 		lineageTag: c4ffad15-6472-5076-b112-d75b6ed11821
 
+	/// Subtitle of the waterfall of sales change by category on the executive summary. Names the comparison year, or says there is nothing to compare in the first year.
 	measure 'Subtitle Waterfall' =
 			VAR L = [Comparison Label]
 			RETURN
@@ -336,6 +362,7 @@ table Metrics
 		displayFolder: Labels
 		lineageTag: 5ba58ab6-6059-575f-bda6-5481892ee186
 
+	/// Subtitle of the growth by region bar chart on the regions page. Names the comparison year, or says there is nothing to compare in the first year.
 	measure 'Subtitle Growth' =
 			VAR L = [Comparison Label]
 			RETURN
@@ -344,6 +371,7 @@ table Metrics
 		displayFolder: Labels
 		lineageTag: 9d7b95af-17a2-5f51-b8d1-72005562f430
 
+	/// Subtitle of the margin chart for the 8 biggest subcategories on the products page. Names the comparison year, or says only this year's margin is shown in the first year.
 	measure 'Subtitle Margin' =
 			VAR L = [Comparison Label]
 			RETURN
@@ -352,6 +380,7 @@ table Metrics
 		displayFolder: Labels
 		lineageTag: 1c101ae7-b38c-5999-8b5a-4ac19b9c22bb
 
+	/// Subtitle of the discount scatter on the regions page: the share of sales that carried a discount and what it was worth. Says there are no discounts when the discount in view is £1 or less.
 	measure 'Subtitle Discounts' =
 			VAR D = [Discount]
 			RETURN
@@ -364,6 +393,7 @@ table Metrics
 		displayFolder: Labels
 		lineageTag: 5ae9da0a-b8c5-559a-85ba-2cc8baea94ee
 
+	/// SVG KPI card: total sales, the percentage change on the prior year (green up, red down) and a 36-month sales sparkline with the year on screen in navy. Blank when there are no sales.
 	measure 'Card Sales' =
 			VAR FY = SELECTEDVALUE('Date'[FY Sort])
 			VAR FirstFY = CALCULATE(MIN(Sales[Account First FY]), REMOVEFILTERS())
@@ -400,6 +430,7 @@ table Metrics
 		displayFolder: Cards
 		lineageTag: f13f669a-9c52-5a19-b30d-3de6d7ac05db
 
+	/// SVG KPI card: gross profit, the percentage change on the prior year (divided by its absolute value) and a 36-month sparkline with the year on screen in navy.
 	measure 'Card Gross Profit' =
 			VAR FY = SELECTEDVALUE('Date'[FY Sort])
 			VAR FirstFY = CALCULATE(MIN(Sales[Account First FY]), REMOVEFILTERS())
@@ -436,6 +467,7 @@ table Metrics
 		displayFolder: Cards
 		lineageTag: 5ee98686-6559-55fb-af8f-3ea62c17f1c8
 
+	/// SVG KPI card: gross margin, the change on the prior year in percentage points and a 36-month sparkline with the year on screen in navy. The sparkline is not anchored at zero.
 	measure 'Card Gross Margin' =
 			VAR FY = SELECTEDVALUE('Date'[FY Sort])
 			VAR FirstFY = CALCULATE(MIN(Sales[Account First FY]), REMOVEFILTERS())
@@ -472,6 +504,7 @@ table Metrics
 		displayFolder: Cards
 		lineageTag: 1e59a354-34c5-54c3-b920-5b80675d6657
 
+	/// SVG KPI card: distinct orders, the percentage change on the prior year and a 36-month sparkline with the year on screen in navy.
 	measure 'Card Orders' =
 			VAR FY = SELECTEDVALUE('Date'[FY Sort])
 			VAR FirstFY = CALCULATE(MIN(Sales[Account First FY]), REMOVEFILTERS())
@@ -508,6 +541,7 @@ table Metrics
 		displayFolder: Cards
 		lineageTag: 40bc1b77-51ee-5b9c-9625-1be38b1e9379
 
+	/// SVG KPI card: average order value, the percentage change on the prior year and a 36-month sparkline with the year on screen in navy.
 	measure 'Card Average Order' =
 			VAR FY = SELECTEDVALUE('Date'[FY Sort])
 			VAR FirstFY = CALCULATE(MIN(Sales[Account First FY]), REMOVEFILTERS())
@@ -544,6 +578,7 @@ table Metrics
 		displayFolder: Cards
 		lineageTag: 1ce4f223-8f91-5d2d-9c6a-0c2fccba9416
 
+	/// SVG KPI card: distinct buying accounts, the percentage change on the prior year and a 36-month sparkline with the year on screen in navy.
 	measure 'Card Customers' =
 			VAR FY = SELECTEDVALUE('Date'[FY Sort])
 			VAR FirstFY = CALCULATE(MIN(Sales[Account First FY]), REMOVEFILTERS())
@@ -580,6 +615,7 @@ table Metrics
 		displayFolder: Cards
 		lineageTag: ee1cdca7-506c-5ad3-82a8-5d5a669c5b01
 
+	/// SVG card on the customers page: the customer count with a line saying how far it is up or down on the prior year (green or red), or that there is no prior year to compare.
 	measure 'Card Customers Total' =
 			VAR Note = VAR P = [Customers PY] VAR C = DIVIDE([Customers] - P, P) RETURN IF(ISBLANK(P), "No prior year to compare", IF(C >= 0, "Up ", "Down ") & FORMAT(ABS(C), "0.0%") & " on " & [Comparison Label])
 			VAR NoteCol = VAR P = [Customers PY] RETURN IF(ISBLANK(P), "#667284", IF([Customers] >= P, "#1E7A4C", "#B3261E"))
@@ -596,6 +632,7 @@ table Metrics
 		displayFolder: Cards
 		lineageTag: 462d269d-1255-5e3e-987c-8b83d8922133
 
+	/// SVG card on the customers page: new customers in the fiscal year on screen, with their share of all customers underneath.
 	measure 'Card New Customers' =
 			VAR Note = FORMAT([New Customer Share], "0.0%") & " of customers placed a first order"
 			VAR NoteCol = "#667284"
@@ -612,6 +649,7 @@ table Metrics
 		displayFolder: Cards
 		lineageTag: 66bb08d9-e583-53be-8963-ac867b448f48
 
+	/// SVG card on the customers page: the count of returning customers, noted as having first ordered in an earlier fiscal year.
 	measure 'Card Returning Customers' =
 			VAR Note = "First ordered in an earlier fiscal year"
 			VAR NoteCol = "#667284"
@@ -628,6 +666,7 @@ table Metrics
 		displayFolder: Cards
 		lineageTag: 4ecd8ee8-4858-595e-9f7f-24301589854f
 
+	/// SVG card on the customers page: sales from returning customers in short pounds, with their share of the year's sales underneath.
 	measure 'Card Returning Sales' =
 			VAR Note = FORMAT([Returning Sales Share], "0.0%") & " of this year's sales"
 			VAR NoteCol = "#667284"
@@ -644,6 +683,7 @@ table Metrics
 		displayFolder: Cards
 		lineageTag: 715f6926-ae28-5e2f-952f-a9573da873e5
 
+	/// SVG cell for the seasonality heat map: sales in £ millions on a five-step navy shade set by the cell's share of the biggest year and month cell. Blank when there are no sales.
 	measure 'Cell Season' =
 			VAR Me = [Sales]
 			VAR Mx = MAXX(CROSSJOIN(ALL('Date'[Fiscal Year], 'Date'[FY Sort]), ALL('Date'[Month], 'Date'[Month No])), CALCULATE([Sales]))
@@ -661,6 +701,7 @@ table Metrics
 		displayFolder: Formatting
 		lineageTag: 0438fe1b-eb2f-5529-80b2-e1d280e4f522
 
+	/// SVG cell for the buyer type by category heat map: sales in short pounds on a five-step navy shade set by the cell's share of the biggest cell in the grid. Blank when there are no sales.
 	measure 'Cell Buyer' =
 			VAR Me = [Sales]
 			VAR Mx = MAXX(CROSSJOIN(ALL(Reseller[Buyer Type], Reseller[Buyer Type Sort]), ALL('Product'[Category], 'Product'[Category Sort])), CALCULATE([Sales]))
@@ -678,6 +719,7 @@ table Metrics
 		displayFolder: Formatting
 		lineageTag: 03f00afd-2fa5-541a-9286-8b1127d6d79d
 
+	/// SVG cell for the region by category heat map: sales in short pounds on a five-step navy shade set by the cell's share of the biggest cell in the grid. Blank when there are no sales.
 	measure 'Cell Region' =
 			VAR Me = [Sales]
 			VAR Mx = MAXX(CROSSJOIN(ALL(Territory[Region]), ALL('Product'[Category], 'Product'[Category Sort])), CALCULATE([Sales]))
@@ -709,6 +751,7 @@ table Metrics
 		displayFolder: Formatting
 		lineageTag: f320672e-0408-57b8-9f69-435f6ef1c79d
 
+	/// SVG navy bar for the subcategories table: sales scaled to the largest subcategory in view. Blank when sales are zero or negative.
 	measure 'Bar Subcategory Sales' =
 			VAR V = [Sales]
 			VAR Mx = MAXX(ALLSELECTED('Product'[Subcategory]), [Sales])
@@ -722,6 +765,7 @@ table Metrics
 		displayFolder: Formatting
 		lineageTag: f1aafbf8-ff48-58bf-8ff0-6522098d95c1
 
+	/// SVG navy bar for the regions table: sales scaled to the largest region in view. Blank when sales are zero or negative.
 	measure 'Bar Region Sales' =
 			VAR V = [Sales]
 			VAR Mx = MAXX(ALLSELECTED(Territory[Region]), [Sales])
@@ -735,6 +779,7 @@ table Metrics
 		displayFolder: Formatting
 		lineageTag: c433ce71-2648-5b5b-bf26-dbac980f51ba
 
+	/// SVG gold bar for the volume discounts table: discount scaled to the order-size band with the largest discount. Blank when there is no discount.
 	measure 'Bar Discount' =
 			VAR V = [Discount]
 			VAR Mx = MAXX(ALLSELECTED('Line Size'[Line Size]), [Discount])
@@ -748,10 +793,12 @@ table Metrics
 		displayFolder: Formatting
 		lineageTag: 9587f074-f1e7-5bb2-bda3-be60f9353247
 
+	/// Bar colour for the gross profit by model chart: grey where gross profit is negative, navy otherwise.
 	measure 'Model Profit Colour' = IF([Gross Profit] < 0, "#7C8598", "#111F38")
 		displayFolder: Formatting
 		lineageTag: bd18d6e7-6920-55d1-b8ad-91aee4837c49
 
+	/// Rank of the product by sales among all products with sales, 1 being the largest. Ties are broken alphabetically. Blank without a single product or where sales are not positive.
 	measure 'Product Rank' =
 			VAR Me = [Sales]
 			VAR Mine = SELECTEDVALUE('Product'[Product])
@@ -766,6 +813,7 @@ table Metrics
 		displayFolder: Ranks
 		lineageTag: 60f6404c-64f2-5a67-b57b-e37c4555da8a
 
+	/// Rank of the subcategory by sales among all subcategories with sales, 1 being the largest. Ties are broken alphabetically. Blank without a single subcategory or where sales are not positive.
 	measure 'Subcategory Rank' =
 			VAR Me = [Sales]
 			VAR Mine = SELECTEDVALUE('Product'[Subcategory])
@@ -780,6 +828,7 @@ table Metrics
 		displayFolder: Ranks
 		lineageTag: d482a527-c5ce-599d-8bb8-aabe2dc5c06d
 
+	/// Rank of the reseller by sales among resellers with sales, 1 being the largest. The '(Internet sale)' placeholder is never ranked. Ties are broken alphabetically.
 	measure 'Reseller Rank' =
 			VAR Me = [Sales]
 			VAR Mine = SELECTEDVALUE(Reseller[Reseller])
@@ -794,6 +843,7 @@ table Metrics
 		displayFolder: Ranks
 		lineageTag: e9aefef1-f48b-5f79-8f41-7e7df73ff550
 
+	/// Rank of the product model by gross profit among models with sales, 1 being the most profitable. Ties are broken alphabetically. Blank for a model with no sales.
 	measure 'Model Profit Rank' =
 			VAR Me = [Gross Profit]
 			VAR Mine = SELECTEDVALUE('Product'[Model])
@@ -808,6 +858,7 @@ table Metrics
 		displayFolder: Ranks
 		lineageTag: 6a453d6b-84d2-5fd7-ab52-d3545d27954c
 
+	/// Rank of the product model by gross profit from the bottom, among models with sales: 1 is the least profitable. Ties are broken alphabetically. Blank for a model with no sales.
 	measure 'Model Loss Rank' =
 			VAR Me = [Gross Profit]
 			VAR Mine = SELECTEDVALUE('Product'[Model])
@@ -838,6 +889,7 @@ table Metrics
 		displayFolder: Drill-through
 		lineageTag: 5f2e0745-9773-5f26-a9cd-bc92ea5f8917
 
+	/// Sentence under the product detail title: the subcategory and category, the list price when one product is drilled, then the same sentence as Title Standfirst.
 	measure 'Drill Product Standfirst' =
 			VAR Sub = IF(HASONEVALUE('Product'[Subcategory]), SELECTEDVALUE('Product'[Subcategory]) & " in " & SELECTEDVALUE('Product'[Category]))
 			VAR Price = IF(HASONEVALUE('Product'[Product]), ", list price " & FORMAT(SELECTEDVALUE('Product'[List Price]), "£#,0.00"))
@@ -847,6 +899,7 @@ table Metrics
 		displayFolder: Drill-through
 		lineageTag: b5e25a0b-f2c0-51a1-b7f7-c6258922d41a
 
+	/// Title of the region detail page: the region drilled to, with its country where the two differ, or 'All regions' when no single region is in view.
 	measure 'Drill Region Title' =
 			VAR R = IF(HASONEVALUE(Territory[Region]), SELECTEDVALUE(Territory[Region]))
 			VAR C = SELECTEDVALUE(Territory[Country])
@@ -855,6 +908,7 @@ table Metrics
 		displayFolder: Drill-through
 		lineageTag: a137efa7-4c7f-5354-a817-2c8b5a906c6e
 
+	/// Sentence under the region detail title: the territory group when there is one in view, then the same sentence as Title Standfirst.
 	measure 'Drill Region Standfirst' =
 			VAR G = IF(HASONEVALUE(Territory[Group]), SELECTEDVALUE(Territory[Group]) & " group. ")
 			RETURN
@@ -862,6 +916,7 @@ table Metrics
 		displayFolder: Drill-through
 		lineageTag: 1b49b4a7-2f42-5486-add4-2bc44067051f
 
+	/// Subtitle of the margin by month chart on the product detail page. Names the comparison year, or says only this year's margin is shown in the first year.
 	measure 'Subtitle Margin Month' =
 			VAR L = [Comparison Label]
 			RETURN
@@ -870,6 +925,7 @@ table Metrics
 		displayFolder: Drill-through
 		lineageTag: 32650e8b-9e2b-5dd1-b17e-c772ba6164ea
 
+	/// Subtitle of the sales by category chart on the region detail page. Names the comparison year, or says there is nothing to compare in the first year.
 	measure 'Subtitle Category Growth' =
 			VAR L = [Comparison Label]
 			RETURN
@@ -889,6 +945,7 @@ table Metrics
 		displayFolder: Drill-through
 		lineageTag: fa03d9e2-14a5-5778-b0d3-9e330c612d54
 
+	/// Subtitle of the subcategory growth chart on the region detail page. Names the comparison year and notes that launches with little or no prior year are left out.
 	measure 'Subtitle Sub Growth' =
 			VAR L = [Comparison Label]
 			RETURN
@@ -914,6 +971,7 @@ table Metrics
 		displayFolder: Drill-through
 		lineageTag: dd119573-cbd0-5af5-9726-6e5d84d0c72d
 
+	/// The whole report tooltip as one SVG: what is hovered, its sales, change on the prior year, margin, orders and a 36-month sales line with the year on screen in navy. Blank when there are no sales.
 	measure 'Tip Card' =
 			VAR FY = SELECTEDVALUE('Date'[FY Sort])
 			VAR FirstFY = CALCULATE(MIN(Sales[Account First FY]), REMOVEFILTERS())
