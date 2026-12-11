@@ -5,6 +5,8 @@ house style. It is the native Power BI version of the d3.js dashboard in `../aw-
 
 | Page | What it answers |
 |---|---|
+| 00 About | What the report answers, a card per page with a button to it, the data and its caveats, and a coverage line from a hidden measure |
+| 00 How to use | Getting around, filtering, what each page lets you do (drill-through and tooltips included), what the colours mean |
 | 01 Executive summary | Six KPI cards with 36-month sparklines, monthly sales by channel, a seasonality heat map, the year-on-year waterfall by category, a category treemap, top regions |
 | 02 Products & margin | Margin against sales by subcategory (log scatter), top 10 products, margin last year vs this year, the most and least profitable models, a subcategory table |
 | 03 Customers & channels | New vs returning customers, channel economics, channel mix by category, buyer type × category, sales by order size, top resellers |
@@ -48,8 +50,8 @@ powershell -ExecutionPolicy Bypass -File etl\cycle.ps1             # model + rep
 ```
 
 `cycle.ps1` runs `build_model.py` (TMDL), `check_tmdl.ps1` (Desktop's own parser), `build_report.py`
-(PBIR), `powerbi-report-author validate`, opens the PBIP, refreshes over XMLA, runs `compare.py`
-(DAX against pandas, three year/channel states, every breakdown the pages show, and both
+(PBIR, with the About and How to use pages from `etl/report_help.py`), `powerbi-report-author validate`,
+opens the PBIP, refreshes over XMLA, runs `compare.py` (DAX against pandas, three year/channel states, every breakdown the pages show, and both
 drill-through pages pinned to a region and a model) and captures each
 page to `screenshots\`.
 

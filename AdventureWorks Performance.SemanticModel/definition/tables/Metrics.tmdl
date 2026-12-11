@@ -1017,6 +1017,27 @@ table Metrics
 		displayFolder: Cards
 		lineageTag: ee4552a8-5957-5c86-92f4-1b7369bbff63
 
+	/// Report helper: one line for the About page saying what the data covers - the first and last
+	/// order dates, the orders, and the web customers and resellers who placed them - worked out
+	/// from the data so it never goes stale. Ignores every filter.
+	measure 'About Data Coverage' =
+			VAR FromDate = CALCULATE(MIN(Sales[Order Date]), REMOVEFILTERS())
+			VAR ToDate = CALCULATE(MAX(Sales[Order Date]), REMOVEFILTERS())
+			VAR OrderCount = CALCULATE(DISTINCTCOUNT(Sales[Order ID]), REMOVEFILTERS())
+			VAR Web = CALCULATE(DISTINCTCOUNT(Sales[Account Key]), REMOVEFILTERS(), Channel[Channel] = "Internet")
+			VAR Resellers = CALCULATE(DISTINCTCOUNT(Sales[Account Key]), REMOVEFILTERS(), Channel[Channel] = "Reseller")
+			RETURN
+			    IF(
+			        ISBLANK(ToDate),
+			        "No sales data loaded yet.",
+			        "Orders from " & FORMAT(FromDate, "d mmm yyyy") & " to " & FORMAT(ToDate, "d mmm yyyy")
+			            & " · " & FORMAT(OrderCount, "#,0") & " orders · " & FORMAT(Web, "#,0") & " web customers and "
+			            & FORMAT(Resellers, "#,0") & " resellers"
+			    )
+		isHidden
+		displayFolder: Report visuals
+		lineageTag: 5cdcfd5d-31e0-59e7-ac33-55f9e7cbb1bd
+
 	column Placeholder
 		dataType: string
 		isHidden

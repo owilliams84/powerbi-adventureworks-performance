@@ -694,6 +694,25 @@ RETURN
     )""", doc="What the report tooltip is about: the hovered subcategory or category, and region.",
           folder="Drill-through"),
         m("Tip Card", tip_card(), category="ImageUrl", folder="Cards"),
+        # ---- About page (etl/report_help.py) ----
+        m("About Data Coverage",
+          """VAR FromDate = CALCULATE(MIN(Sales[Order Date]), REMOVEFILTERS())
+VAR ToDate = CALCULATE(MAX(Sales[Order Date]), REMOVEFILTERS())
+VAR OrderCount = CALCULATE(DISTINCTCOUNT(Sales[Order ID]), REMOVEFILTERS())
+VAR Web = CALCULATE(DISTINCTCOUNT(Sales[Account Key]), REMOVEFILTERS(), Channel[Channel] = "Internet")
+VAR Resellers = CALCULATE(DISTINCTCOUNT(Sales[Account Key]), REMOVEFILTERS(), Channel[Channel] = "Reseller")
+RETURN
+    IF(
+        ISBLANK(ToDate),
+        "No sales data loaded yet.",
+        "Orders from " & FORMAT(FromDate, "d mmm yyyy") & " to " & FORMAT(ToDate, "d mmm yyyy")
+            & " · " & FORMAT(OrderCount, "#,0") & " orders · " & FORMAT(Web, "#,0") & " web customers and "
+            & FORMAT(Resellers, "#,0") & " resellers"
+    )""",
+          doc="Report helper: one line for the About page saying what the data covers - the first and last\n"
+              "order dates, the orders, and the web customers and resellers who placed them - worked out\n"
+              "from the data so it never goes stale. Ignores every filter.",
+          folder="Report visuals", hidden=True),
     ]
 
 

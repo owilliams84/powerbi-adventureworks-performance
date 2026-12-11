@@ -24,6 +24,7 @@ from dictionary_config import DICTIONARY
 
 import milestone_icons
 import milestone_pbir as mb
+import report_help as rh
 from milestone_pbir import (BODY, CARD, GOLD, INK, LIGHT, MUTED, NAVY, RULE, SLATE, colour, column, lit, obj)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -738,13 +739,158 @@ def page_definitions():
     return milestone_dictionary.build_page(DICTIONARY)
 
 
+# --------------------------------------------------------------------------------------------
+# About and How to use (etl/report_help.py)
+# --------------------------------------------------------------------------------------------
+
+ABOUT_PAGE, GUIDE_PAGE = "pgAbout", "pgGuide"
+
+# What each page's interactions are, written here beside the pages that create them: when an
+# interaction changes, change its line in the same edit. The hidden pages are described under
+# the page that leads to them.
+HOW_TO = {
+    "pgSummary": [
+        "The monthly line and the seasonality grid show all three years: the year buttons don't change them.",
+        "Hover the treemap or a Top regions bar for the 36-month trend: sales, change, margin and orders.",
+        "Right-click a region in Top regions, then Drill through > Region detail.",
+    ],
+    "pgProducts": [
+        "Hover a scatter bubble for the 36-month trend.",
+        "Right-click a product in Top 10 products or a model in Gross profit by model, then Drill through > "
+        "Product detail: cards, margin by month, top regions, buyers, every size and colour.",
+        "Subcategories says 'new' where last year was nil or tiny.",
+    ],
+    "pgCustomers": [
+        "New and returning customers shows every year, whatever the year buttons say.",
+        "Channel economics and Channel mix show both channels, whatever the channel buttons say.",
+        "Who buys what is for reading only: its cells can't be clicked.",
+    ],
+    "pgRegions": [
+        "Right-click a region in Regions or Growth by region, then Drill through > Region detail: cards, "
+        "category mix, top 10 products and growth.",
+        "Right-click a model in What discounts cost for Product detail.",
+        "The region by category grid is for reading only; click or drill from the Regions table.",
+    ],
+}
+
+THEME = rh.Theme(text=INK, muted=MUTED, rule=RULE, card=CARD, primary=NAVY, on_primary=CARD, soft=mb.PAPER,
+                 good=mb.GOOD, neutral=MUTED, bad=mb.BAD)
+
+REPORT_INFO = rh.ReportInfo(
+    purpose="Three fiscal years of AdventureWorks sales through its web shop and its resellers: how each year went, "
+            "what sells, who buys and where.",
+    audience="Executives, and anyone reviewing sales, margin and customers by year and channel.",
+    data_notes=[
+        "AdventureWorks is a fictional bike maker. The data is Microsoft's AdventureWorks Sales sample (MIT licence), "
+        "not a real company.",
+        "Fiscal years run July to June and are named for the year they end in: FY2020 is Jul 2019 to Jun 2020.",
+        "The data ends on 15 June 2020, so FY2020 is compared with FY2019 to the same day, and June 2020 is half a month.",
+        "Amounts are in pounds, converted from US dollars at a fixed $1 = £0.79 for every year.",
+        "Customers counts web customers and resellers together; everyone is new in FY2018, where the data starts.",
+        "Resellers buy at close to cost: over the three years, reseller sales were 0.6% above standard cost.",
+    ],
+    built_from="The TMDL model and the PBIR report are generated from Python, parsed by Desktop's own engine, and "
+               "every breakdown is checked against pandas, in Desktop and against the published dataset.",
+    links=[("Read the case study", "https://www.milestonebi.com/adventureworks-performance/"),
+           ("Read the source", "https://github.com/owilliams84/powerbi-adventureworks-performance")],
+    coverage_measure="About Data Coverage",
+    getting_around=[
+        "The rail on the left opens the four report pages and Metric definitions. About and How to use are the "
+        "first two page tabs.",
+        "Product detail and Region detail are hidden: right-click a product, model or region, then Drill through.",
+        "Back, top right of a detail page, returns you to where you drilled from.",
+        "In Power BI Desktop, Ctrl+click the rail and the buttons; in the Service, a plain click.",
+        "Hover any bar, point or cell for its figures.",
+    ],
+    filtering=[
+        "Fiscal year picks one year at a time. The report opens on FY2020.",
+        "Channel picks Internet or Reseller; with neither picked, both are shown.",
+        "Both stay set as you move between pages, the detail pages included.",
+        "Click a bar, tile, point or row to filter the rest of the page to it; click it again to clear.",
+        "A drill brings only the product, model or region. The year and channel stay as they were and can be "
+        "changed on the detail page.",
+        "A few visuals ignore a slicer on purpose; their subtitles say so.",
+    ],
+    colour_notes=[
+        "Navy is the reseller channel, gold the web shop (Internet).",
+        "Categories: Bikes navy, Components gold, Clothing slate, Accessories light grey.",
+        "Green rose and red fell on the prior year.",
+        "Where last year and this year sit side by side, light grey is last year and navy this year.",
+        "Heat-map cells: darker navy sold more.",
+        "On the KPI cards and the hover trend, the year on screen is navy.",
+        "Gross profit by model: grey bars lose money.",
+    ],
+)
+
+PAGE_COPY = {   # question and audience for each About card
+    "pgSummary": ("How did the year go, against the year before?", "Executives, for the year at a glance"),
+    "pgProducts": ("What sells, and what does it earn?", "Anyone reviewing the range and margin"),
+    "pgCustomers": ("Who buys, and how?", "Anyone reviewing customers and channels"),
+    "pgRegions": ("Where does it sell, and what do discounts cost?", "Anyone reviewing regions and pricing"),
+}
+NUMBERS = {4: "Four", 6: "Six"}
+
+
+def help_masthead(slug: str, title: str, ref: str, period_measure: str | None = None,
+                  period_width: int | None = None) -> list[dict]:
+    """The masthead report_help calls: the report's own band, brand, ref and title. The data
+    coverage line sits top right, where the year and channel buttons are on the report pages and
+    the summary line is on Metric definitions, so period_width is not used: the box ends clear of
+    report_help's buttons at x 1196."""
+    v = mb.masthead(slug, title, ref, title_width=500)
+    if period_measure:
+        v.append(mb.dynamic_text(f"vPeriod{slug}", 540, 84, 640, 40, 96, F.expr(period_measure), size=9.0,
+                                 color=MUTED, align="right"))
+    return v
+
+
+def on_this_page(visuals: list[dict]) -> list[str]:
+    """The About card's list: the KPI cards, then each chart and table title in reading order.
+    rh.chart_titles knows only the common chart types (it misses waterfall, treemap, clustered
+    and 100% bars) and not the SVG cards, so the list is built here. A title's explanation after
+    a colon is dropped to keep each item to one line."""
+    cards = sum(1 for v in visuals if v["name"].startswith("vCard"))
+    rows = []
+    for v in visuals:
+        if "query" not in v["visual"] or v["visual"]["visualType"] in ("advancedSlicerVisual", "slicer"):
+            continue
+        t = v["visual"]["visualContainerObjects"].get("title", [{}])[0].get("properties", {}).get("text", {})
+        lit_ = t.get("expr", {}).get("Literal", {}).get("Value")
+        if lit_:
+            rows.append((v["position"]["y"] // 40, v["position"]["x"], lit_.strip("'").split(": ")[0]))
+    head = [f"{NUMBERS[cards]} KPI cards with 36-month trends" if cards == 6
+            else f"{NUMBERS[cards]} customer cards"] if cards else []
+    return head + [r[2] for r in sorted(rows)]
+
+
+def help_pages(built: list[tuple[dict, list[dict]]]) -> list[tuple[dict, list[dict]]]:
+    """About and How to use, from the four report pages as built (before the rail is added)."""
+    pages = []
+    for i, (pg, visuals) in enumerate(built, start=1):
+        question, audience = PAGE_COPY[pg["name"]]
+        pages.append(rh.PageInfo(name=pg["name"], title=pg["displayName"], ref=f"{i:02d}", question=question,
+                                 audience=audience, visuals=on_this_page(visuals), how_to=HOW_TO[pg["name"]]))
+    measures = rh.measure_docs(ROOT / f"{NAME}.SemanticModel" / "definition" / "tables" / "Metrics.tmdl")
+    # Laid out on the 1440 content width: add_rail then widens the page to PAGE_W (1616) and moves
+    # everything right of the rail, as on every other page.
+    about = rh.about_page(mb, THEME, help_masthead, ABOUT_PAGE, GUIDE_PAGE, REPORT_INFO, pages,
+                          width=mb.CANVAS_W, definitions_page=DICTIONARY.page_name)
+    guide = rh.guide_page(mb, THEME, help_masthead, GUIDE_PAGE, REPORT_INFO, pages, measures,
+                          width=mb.CANVAS_W, definitions_page=DICTIONARY.page_name)
+    # This masthead's title sits lower than report_help expects (y 74 to 114): drop the guide's
+    # intro line below it, where the standfirst is on the other pages.
+    intro = next(n for n in guide[1] if n["name"] == "vIntroGuide")
+    intro["position"].update(y=114, height=26)
+    return [about, guide]
+
+
 def main() -> None:
     rmtree_retry(PAGES)
     order, total = [], 0
     version = {"visual": "2.12.0", "report": "3.4.0", "page": "2.3.1"}
-    for build in (page_summary, page_products, page_customers, page_regions, page_definitions, page_product_detail,
-                  page_region_detail, page_tooltip):
-        pg, visuals = build()
+    built = [build() for build in (page_summary, page_products, page_customers, page_regions, page_definitions,
+                                   page_product_detail, page_region_detail, page_tooltip)]
+    for pg, visuals in help_pages(built[:4]) + built:
         if pg["name"] != TIP_PAGE:
             add_rail(pg, visuals)
         cross_filter_all(pg, visuals)
