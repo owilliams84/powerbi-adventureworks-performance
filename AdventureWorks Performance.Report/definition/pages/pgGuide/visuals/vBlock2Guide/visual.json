@@ -105,7 +105,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E3E7EF'"
+                      "Value": "'#E5E5EA'"
                     }
                   }
                 }
@@ -146,7 +146,7 @@
                     "value": "On each page",
                     "textStyle": {
                       "fontSize": "11.0pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -169,7 +169,7 @@
                     "value": "01  Executive summary",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -181,7 +181,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -189,7 +189,7 @@
                     "value": "The monthly line and the seasonality grid show all three years: the year buttons don't change them.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -200,7 +200,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -208,7 +208,7 @@
                     "value": "Hover the treemap or a Top regions bar for the 36-month trend: sales, change, margin and orders.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -219,7 +219,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -227,7 +227,7 @@
                     "value": "Right-click a region in Top regions, then Drill through > Region detail.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -249,7 +249,7 @@
                     "value": "02  Products & margin",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -261,7 +261,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -269,7 +269,7 @@
                     "value": "Hover a scatter bubble for the 36-month trend.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -280,7 +280,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -288,7 +288,7 @@
                     "value": "Right-click a product in Top 10 products or a model in Gross profit by model, then Drill through > Product detail: cards, margin by month, top regions, buyers, every size and colour.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -299,7 +299,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -307,7 +307,7 @@
                     "value": "Subcategories says 'new' where last year was nil or tiny.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -329,7 +329,7 @@
                     "value": "03  Customers & channels",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -341,7 +341,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -349,7 +349,7 @@
                     "value": "New and returning customers shows every year, whatever the year buttons say.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -360,7 +360,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -368,7 +368,7 @@
                     "value": "Channel economics and Channel mix show both channels, whatever the channel buttons say.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -379,7 +379,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -387,7 +387,7 @@
                     "value": "Who buys what is for reading only: its cells can't be clicked.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -409,7 +409,7 @@
                     "value": "04  Regions & discounts",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -421,7 +421,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -429,7 +429,7 @@
                     "value": "Right-click a region in Regions or Growth by region, then Drill through > Region detail: cards, category mix, top 10 products and growth.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -440,7 +440,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -448,7 +448,7 @@
                     "value": "Right-click a model in What discounts cost for Product detail.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -459,7 +459,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -467,7 +467,7 @@
                     "value": "The region by category grid is for reading only; click or drill from the Regions table.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]

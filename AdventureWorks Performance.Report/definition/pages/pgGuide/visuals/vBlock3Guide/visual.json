@@ -105,7 +105,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E3E7EF'"
+                      "Value": "'#E5E5EA'"
                     }
                   }
                 }
@@ -146,7 +146,7 @@
                     "value": "What the colours mean",
                     "textStyle": {
                       "fontSize": "11.0pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -169,15 +169,15 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "Navy is the reseller channel, gold the web shop (Internet).",
+                    "value": "Black is the reseller channel, orange the web shop (Internet).",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -188,15 +188,15 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "Categories: Bikes navy, Components gold, Clothing slate, Accessories light grey.",
+                    "value": "Categories: Bikes black, Components orange, Clothing slate, Accessories light grey.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -207,7 +207,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -215,7 +215,7 @@
                     "value": "Green rose and red fell on the prior year.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -226,15 +226,15 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "Where last year and this year sit side by side, light grey is last year and navy this year.",
+                    "value": "Where last year and this year sit side by side, light grey is last year and black this year.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -245,15 +245,15 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "Heat-map cells: darker navy sold more.",
+                    "value": "Heat-map cells: darker grey sold more.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -264,15 +264,15 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
                   {
-                    "value": "On the KPI cards and the hover trend, the year on screen is navy.",
+                    "value": "On the KPI cards and the hover trend, the year on screen is black.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -283,7 +283,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -291,7 +291,7 @@
                     "value": "Gross profit by model: grey bars lose money.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]

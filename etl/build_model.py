@@ -238,7 +238,7 @@ SPARK_W, SPARK_X0, SPARK_STEP, SPARK_Y0, SPARK_H = 220, 14, 5.6, 112, 24
 
 def kpi_card(label: str, value: str, change: str, kind: str, series: str, zero_floor: bool = True) -> str:
     """A 220x120 KPI card: label, value, change on the prior year, and a 36-month sparkline with
-    the year on screen drawn in navy over a paper band. Each month is computed with every Date
+    the year on screen drawn in black over a paper band. Each month is computed with every Date
     filter removed, so the line always shows all three years whatever the year slicer says.
     (Not 'Start' for a variable name: it is a DAX keyword, from START AT.)"""
     lo = "MIN(0, MINX(P, [@v]))" if zero_floor else "MINX(P, [@v])"
@@ -266,13 +266,13 @@ VAR Pts = CONCATENATEX(P, {pt}, " ", 'Date'[Month Index], ASC)
 VAR PtsSel = CONCATENATEX(FILTER(P, 'Date'[Month Index] >= SelStart && 'Date'[Month Index] < SelStart + 12), {pt}, " ", 'Date'[Month Index], ASC)
 VAR Svg =
     "<svg xmlns='http://www.w3.org/2000/svg' width='220' height='120' viewBox='0 0 220 120' font-family='Segoe UI, sans-serif'>"
-        & "<rect x='0.5' y='0.5' width='219' height='119' rx='4' fill='#FFFFFF' stroke='{mb.RULE}'/><rect width='3' height='120' fill='{mb.GOLD}'/>"
+        & "<rect x='0.5' y='0.5' width='219' height='119' rx='4' fill='#FFFFFF' stroke='{mb.RULE}'/><rect width='3' height='120' fill='{mb.ACCENT}'/>"
         & "<text x='14' y='22' font-size='11' font-weight='700' fill='{mb.MUTED}'>{label}</text>"
         & "<text x='14' y='52' font-size='26' font-weight='700' fill='{mb.INK}'>" & {value} & "</text>"
         & "<text x='14' y='71' font-size='10.5'><tspan font-weight='700' fill='" & Col & "'>" & ChgTxt & "</tspan><tspan fill='{mb.MUTED}'>" & Tail & "</tspan></text>"
         & IF(NOT ISBLANK(FY), "<rect x='" & FORMAT({SPARK_X0} + SelStart * {SPARK_STEP} - 2.8, "0.0") & "' y='84' width='{11 * SPARK_STEP + 5.6:.1f}' height='30' fill='{mb.PAPER}'/>")
         & "<polyline points='" & Pts & "' fill='none' stroke='{mb.LIGHT}' stroke-width='1.3'/>"
-        & "<polyline points='" & PtsSel & "' fill='none' stroke='{mb.NAVY}' stroke-width='2'/>"
+        & "<polyline points='" & PtsSel & "' fill='none' stroke='{mb.INK_FILL}' stroke-width='2'/>"
         & "</svg>"
 RETURN
     IF(NOT ISBLANK({value}), {mb.svg_uri()})"""
@@ -285,7 +285,7 @@ VAR Note = {note}
 VAR NoteCol = {note_colour}
 VAR Svg =
     "<svg xmlns='http://www.w3.org/2000/svg' width='336' height='96' viewBox='0 0 336 96' font-family='Segoe UI, sans-serif'>"
-        & "<rect x='0.5' y='0.5' width='335' height='95' rx='4' fill='#FFFFFF' stroke='{mb.RULE}'/><rect width='3' height='96' fill='{mb.GOLD}'/>"
+        & "<rect x='0.5' y='0.5' width='335' height='95' rx='4' fill='#FFFFFF' stroke='{mb.RULE}'/><rect width='3' height='96' fill='{mb.ACCENT}'/>"
         & "<text x='16' y='22' font-size='11' font-weight='700' fill='{mb.MUTED}'>{label}</text>"
         & "<text x='16' y='56' font-size='28' font-weight='700' fill='{mb.INK}'>" & {value} & "</text>"
         & "<text x='16' y='81' font-size='11.5' fill='" & NoteCol & "'>" & Note & "</text>"
@@ -294,7 +294,7 @@ RETURN
     {mb.svg_uri()}"""
 
 
-def cell_bar(value: str, pool_max: str, fill: str = mb.NAVY) -> str:
+def cell_bar(value: str, pool_max: str, fill: str = mb.INK_FILL) -> str:
     """A 120x16 bar for a table cell, scaled to the largest row."""
     return f"""
 VAR V = {value}
@@ -307,11 +307,11 @@ RETURN
     IF(V > 0, {mb.svg_uri()})"""
 
 
-HEAT = ["#E8ECF3", "#BCC1D2", "#7C8598", "#3B4A66", mb.NAVY]
+HEAT = ["#E5E5EA", "#C7C7CC", "#636366", "#3A3A3C", mb.INK_FILL]
 
 
 def heat_cell(pool: str, text: str, w: int, h: int = 22) -> str:
-    """A heat-map matrix cell drawn as an SVG: a five-step navy ramp by the cell's share of the
+    """A heat-map matrix cell drawn as an SVG: a five-step grey ramp by the cell's share of the
     biggest cell in `pool`, with the value written on it (white on the three darkest steps).
 
     The pool is a CROSSJOIN of ALL over the matrix's own row and column fields AND their sort-by
@@ -542,9 +542,9 @@ RETURN
           category="ImageUrl", folder="Formatting"),
         m("Bar Region Sales", cell_bar("[Sales]", "MAXX(ALLSELECTED(Territory[Region]), [Sales])"),
           category="ImageUrl", folder="Formatting"),
-        m("Bar Discount", cell_bar("[Discount]", "MAXX(ALLSELECTED('Line Size'[Line Size]), [Discount])", mb.GOLD),
+        m("Bar Discount", cell_bar("[Discount]", "MAXX(ALLSELECTED('Line Size'[Line Size]), [Discount])", mb.ACCENT),
           category="ImageUrl", folder="Formatting"),
-        m("Model Profit Colour", f'IF([Gross Profit] < 0, "{mb.SLATE}", "{mb.NAVY}")', folder="Formatting"),
+        m("Model Profit Colour", f'IF([Gross Profit] < 0, "{mb.SLATE}", "{mb.INK_FILL}")', folder="Formatting"),
     ]
 
     # ---- ranks (ties broken alphabetically so a Top N never shows N+1 rows) ----
@@ -583,7 +583,7 @@ TIP_X0, TIP_X1, TIP_Y0, TIP_SPARK_H = 16, 304, 214, 56
 
 def tip_card() -> str:
     """The whole 320x240 report tooltip as one SVG: what is hovered, its sales, the change on the
-    prior year, margin and orders, and a 36-month sales line with the year on screen in navy over
+    prior year, margin and orders, and a 36-month sales line with the year on screen in black over
     a paper band. Each month is computed with every Date filter removed, so the line always runs
     Jul 2017 to Jun 2020 whatever the year slicer says (the tooltip page sees the slicers)."""
     step = (TIP_X1 - TIP_X0) / 35
@@ -610,7 +610,7 @@ VAR Pts = CONCATENATEX(T, {pt}, " ", 'Date'[Month Index], ASC)
 VAR PtsSel = CONCATENATEX(FILTER(T, 'Date'[Month Index] >= SelStart && 'Date'[Month Index] < SelStart + 12), {pt}, " ", 'Date'[Month Index], ASC)
 VAR Svg =
     "<svg xmlns='http://www.w3.org/2000/svg' width='{TIP_W}' height='{TIP_H}' viewBox='0 0 {TIP_W} {TIP_H}' font-family='Segoe UI, sans-serif'>"
-        & "<rect x='0.5' y='0.5' width='{TIP_W - 1}' height='{TIP_H - 1}' rx='4' fill='#FFFFFF' stroke='{mb.RULE}'/><rect width='{TIP_W}' height='4' fill='{mb.GOLD}'/>"
+        & "<rect x='0.5' y='0.5' width='{TIP_W - 1}' height='{TIP_H - 1}' rx='4' fill='#FFFFFF' stroke='{mb.RULE}'/><rect width='{TIP_W}' height='4' fill='{mb.ACCENT}'/>"
         & "<text x='16' y='28' font-size='13' font-weight='700' fill='{mb.INK}'>" & HeadTxt & "</text>"
         & "<text x='16' y='45' font-size='9.5' fill='{mb.MUTED}'>" & IF(ISBLANK(FY), "All three years", "FY" & FY) & ", " & [Scope Label] & "</text>"
         & "<text x='16' y='78' font-size='24' font-weight='700' fill='{mb.INK}'>" & {short_money("S")} & "</text>"
@@ -623,7 +623,7 @@ VAR Svg =
         & "<text x='16' y='134' font-size='9' font-weight='700' fill='{mb.MUTED}'>MONTHLY SALES, JUL 2017 TO JUN 2020</text>"
         & IF(NOT ISBLANK(FY), "<rect x='" & FORMAT({TIP_X0} + SelStart * {step:.4f} - 3, "0.0") & "' y='{TIP_Y0 - TIP_SPARK_H - 6}' width='{11 * step + 6:.1f}' height='{TIP_SPARK_H + 12}' fill='{mb.PAPER}'/>")
         & "<polyline points='" & Pts & "' fill='none' stroke='{mb.LIGHT}' stroke-width='1.4'/>"
-        & "<polyline points='" & PtsSel & "' fill='none' stroke='{mb.NAVY}' stroke-width='2.2'/>"
+        & "<polyline points='" & PtsSel & "' fill='none' stroke='{mb.INK_FILL}' stroke-width='2.2'/>"
         & "<text x='16' y='232' font-size='8.5' fill='{mb.MUTED}'>FY2018</text>"
         & "<text x='160' y='232' font-size='8.5' text-anchor='middle' fill='{mb.MUTED}'>FY2019</text>"
         & "<text x='304' y='232' font-size='8.5' text-anchor='end' fill='{mb.MUTED}'>FY2020</text>"

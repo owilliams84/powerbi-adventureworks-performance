@@ -13,7 +13,7 @@ house style. It is the native Power BI version of the d3.js dashboard in `../aw-
 | 04 Regions & discounts | Region × category heat map, a regions table, growth by region, what discounts cost, volume-discount bands |
 | Product detail (drill-through) | Right-click a product or a model: KPI cards, monthly sales by channel, margin by month against the prior year, top regions, buyer types, every size and colour |
 | Region detail (drill-through) | Right-click a region: KPI cards, monthly sales by channel, category mix, top 10 products, category growth, growth in the biggest subcategories |
-| Tooltip: 36-month trend | Hover the treemap, the top regions bar or the scatter: sales, change, margin, orders and the monthly line with the year on screen in navy |
+| Tooltip: 36-month trend | Hover the treemap, the top regions bar or the scatter: sales, change, margin, orders and the monthly line with the year on screen in black |
 
 The drill-through and tooltip pages are hidden from the page tabs. A drill brings only the drilled field;
 the year and channel come across through the slicers' sync groups, so they can still be changed there.
