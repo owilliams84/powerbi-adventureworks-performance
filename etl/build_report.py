@@ -25,7 +25,7 @@ from dictionary_config import DICTIONARY
 import milestone_icons
 import milestone_pbir as mb
 import report_help as rh
-from milestone_pbir import (BODY, CARD, GOLD, INK, LIGHT, MUTED, NAVY, RULE, SLATE, colour, column, lit, obj)
+from milestone_pbir import (BODY, CARD, ACCENT, INK, LIGHT, MUTED, INK_FILL, RULE, SLATE, colour, column, lit, obj)
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "AdventureWorks Performance"
@@ -38,8 +38,8 @@ THEME_NAME = "MilestoneTheme.json"
 BASE_THEME = "CY25SU12"
 
 F = mb.Fields("Metrics")
-CATEGORY_COLOURS = {"Bikes": NAVY, "Components": GOLD, "Clothing": SLATE, "Accessories": LIGHT}
-CHANNEL_COLOURS = {"Reseller": NAVY, "Internet": GOLD}
+CATEGORY_COLOURS = {"Bikes": INK_FILL, "Components": ACCENT, "Clothing": SLATE, "Accessories": LIGHT}
+CHANNEL_COLOURS = {"Reseller": INK_FILL, "Internet": ACCENT}
 
 # Shared top-right controls.
 FY_X, CH_X, CTRL_Y, CTRL_H = 812, 1118, 72, 64
@@ -64,8 +64,8 @@ def value_colours(table: str, col: str, mapping: dict) -> list:
         "Right": lit(k)["expr"]}}}]}} for k, v in mapping.items()]
 
 
-def series_colours(mapping: dict) -> list:
-    return [{"properties": {"fill": colour(v)}, "selector": {"metadata": F.ref(k)}} for k, v in mapping.items()]
+def series_colours(mapping: dict, prop: str = "fill") -> list:
+    return [{"properties": {prop: colour(v)}, "selector": {"metadata": F.ref(k)}} for k, v in mapping.items()]
 
 
 def measure_fill(measure: str) -> list:
@@ -230,7 +230,7 @@ def page_summary():
          "Tooltips": [F.m("Sales"), F.m("Sales PY", "Prior year")]},
         {"categoryAxis": obj(show=lit(True), showAxisTitle=lit(False), fontSize=lit(8.5), labelColor=colour(MUTED)),
          "valueAxis": mb.axis(gridlines=True), "legend": legend(False), "labels": labels(True, 8.0, millions=True),
-         "sentimentColors": obj(increaseFill=colour(mb.GOOD), decreaseFill=colour(mb.BAD), totalFill=colour(NAVY))},
+         "sentimentColors": obj(increaseFill=colour(mb.GOOD), decreaseFill=colour(mb.BAD), totalFill=colour(INK_FILL))},
         dyn_chrome("What changed on the year before", "Subtitle Waterfall"),
         sort(column("Product", "Category"), "Ascending")))
 
@@ -247,7 +247,7 @@ def page_summary():
         {"Category": [column("Territory", "Region")], "Y": [F.m("Sales")],
          "Tooltips": [F.m("Sales vs PY %", "vs prior year"), F.m("Gross Margin %", "Gross margin")]},
         {"categoryAxis": mb.axis(), "valueAxis": mb.axis(gridlines=True), "legend": legend(False),
-         "labels": labels(True, 8.0, millions=True), "dataPoint": obj(fill=colour(NAVY))},
+         "labels": labels(True, 8.0, millions=True), "dataPoint": obj(fill=colour(INK_FILL))},
         chrome("Top regions", "Hover for the trend; right-click a region for its detail page"),
         sort(F.m("Sales")))))
 
@@ -283,7 +283,7 @@ def page_products():
          "Y": [F.m("Gross Margin % PY", "Last year"), F.m("Gross Margin %", "This year")]},
         {"categoryAxis": mb.axis(maxMarginFactor=lit(40)), "valueAxis": mb.axis(gridlines=True),
          "legend": legend(), "labels": labels(False),
-         "dataPoint": series_colours({"Gross Margin % PY": LIGHT, "Gross Margin %": NAVY})},
+         "dataPoint": series_colours({"Gross Margin % PY": LIGHT, "Gross Margin %": INK_FILL})},
         dyn_chrome("Margin, last year and this year", "Subtitle Margin"),
         sort(F.m("Gross Margin %")), [F.range_filter("fTop8Prd", "Subcategory Rank", 1, 8)]))
 
@@ -319,8 +319,9 @@ def page_customers():
         {"Category": [column("Date", "Fiscal Year", "Year")],
          "Y": [F.m("Returning Customers", "Returning"), F.m("New Customers", "New")]},
         {"categoryAxis": mb.axis(), "valueAxis": mb.axis(gridlines=True), "legend": legend(),
-         "labels": labels(True, 8.0),
-         "dataPoint": series_colours({"Returning Customers": NAVY, "New Customers": GOLD})},
+         # The labels sit inside the columns: white on black, black on orange.
+         "labels": labels(True, 8.0) + series_colours({"Returning Customers": CARD, "New Customers": INK}, "color"),
+         "dataPoint": series_colours({"Returning Customers": INK_FILL, "New Customers": ACCENT})},
         chrome("New and returning customers",
                "New means a first order in that year; everyone is new in FY2018, where the data starts"),
         sort(column("Date", "Fiscal Year"), "Ascending")))
@@ -355,7 +356,7 @@ def page_customers():
         "vOrderSizeCst", "columnChart", 560, 612, 400, 264, 630,
         {"Category": [column("Sales Order", "Order Size")], "Y": [F.m("Sales")], "Tooltips": [F.m("Orders")]},
         {"categoryAxis": mb.axis(), "valueAxis": mb.axis(gridlines=True), "legend": legend(False),
-         "labels": labels(True, 8.0, millions=True), "dataPoint": obj(fill=colour(NAVY))},
+         "labels": labels(True, 8.0, millions=True), "dataPoint": obj(fill=colour(INK_FILL))},
         chrome("Sales by order size", "Orders banded by their whole value; hover for the order count"),
         sort(column("Sales Order", "Order Size"), "Ascending")))
 
@@ -364,7 +365,7 @@ def page_customers():
         {"Category": [column("Reseller", "Reseller")], "Y": [F.m("Sales")],
          "Tooltips": [F.m("Orders"), F.m("Gross Margin %", "Gross margin")]},
         {"categoryAxis": mb.axis(maxMarginFactor=lit(45)), "valueAxis": mb.axis(gridlines=True),
-         "legend": legend(False), "labels": labels(False), "dataPoint": obj(fill=colour(NAVY))},
+         "legend": legend(False), "labels": labels(False), "dataPoint": obj(fill=colour(INK_FILL))},
         chrome("Top 15 resellers", "Ranked by sales; scroll for all fifteen"),
         sort(F.m("Sales")), [F.range_filter("fTop15Cst", "Reseller Rank", 1, 15)]))
 
@@ -439,10 +440,10 @@ def report_tooltip(node: dict) -> dict:
 
 
 def back_button(name: str) -> dict:
-    """Back to the page the drill-through came from: white on ink with a gold edge, level with
+    """Back to the page the drill-through came from: white on ink with an orange edge, level with
     the slicer tiles. Ctrl+click in Desktop's edit mode, plain click in the Service."""
     node = mb.action_button(name, 1296, 94, 120, 36, 420, "‹  Back", None, fill=INK, text_colour=CARD,
-                            outline=GOLD)
+                            outline=ACCENT)
     node["visual"]["visualContainerObjects"]["visualLink"] = obj(show=lit(True), type=lit("Back"))
     return node
 
@@ -517,7 +518,7 @@ def page_product_detail():
         {"Category": [column("Date", "Month")],
          "Y": [F.m("Gross Margin % PY", "Last year"), F.m("Gross Margin %", "This year")]},
         {"categoryAxis": mb.axis(), "valueAxis": mb.axis(gridlines=True), "legend": legend(),
-         "labels": labels(False), "dataPoint": series_colours({"Gross Margin % PY": LIGHT, "Gross Margin %": NAVY})},
+         "labels": labels(False), "dataPoint": series_colours({"Gross Margin % PY": LIGHT, "Gross Margin %": INK_FILL})},
         dyn_chrome("Margin against the prior year", "Subtitle Margin Month"),
         sort(column("Date", "Month"), "Ascending")))
 
@@ -526,7 +527,7 @@ def page_product_detail():
         {"Category": [column("Territory", "Region")], "Y": [F.m("Sales")],
          "Tooltips": [F.m("Sales vs PY %", "vs prior year"), F.m("Gross Margin %", "Gross margin")]},
         {"categoryAxis": mb.axis(), "valueAxis": mb.axis(gridlines=True), "legend": legend(False),
-         "labels": labels(True, 8.0), "dataPoint": obj(fill=colour(NAVY))},
+         "labels": labels(True, 8.0), "dataPoint": obj(fill=colour(INK_FILL))},
         chrome("Top regions for it", "Ranked by sales; scroll for every region it sold in. Right-click to drill"),
         sort(F.m("Sales"))))
 
@@ -535,7 +536,7 @@ def page_product_detail():
         {"Category": [column("Reseller", "Buyer Type", "Buyer")], "Y": [F.m("Sales")],
          "Tooltips": [F.m("Orders"), F.m("Gross Margin %", "Gross margin")]},
         {"categoryAxis": mb.axis(), "valueAxis": mb.axis(gridlines=True), "legend": legend(False),
-         "labels": labels(True, 8.0), "dataPoint": obj(fill=colour(GOLD))},
+         "labels": labels(True, 8.0), "dataPoint": obj(fill=colour(ACCENT))},
         chrome("Who buys it", "Sales by buyer type: internet shoppers or the reseller's business type"),
         sort(F.m("Sales"))))
 
@@ -585,7 +586,7 @@ def page_region_detail():
          "Tooltips": [F.m("Sales vs PY %", "Growth")]},
         {"categoryAxis": mb.axis(), "valueAxis": mb.axis(gridlines=True), "legend": legend(),
          "labels": labels(True, 8.0, millions=True),
-         "dataPoint": series_colours({"Sales PY": LIGHT, "Sales": NAVY})},
+         "dataPoint": series_colours({"Sales PY": LIGHT, "Sales": INK_FILL})},
         dyn_chrome("Growth on the prior year", "Subtitle Category Growth"),
         sort(column("Product", "Category"), "Ascending")))
 
@@ -620,7 +621,7 @@ def page_tooltip():
 def theme() -> dict:
     return {
         "name": THEME_NAME,
-        "dataColors": [NAVY, GOLD, SLATE, LIGHT, mb.GOOD, mb.BAD, mb.GOLD_TEXT, MUTED],
+        "dataColors": [INK_FILL, ACCENT, SLATE, LIGHT, mb.GOOD, mb.BAD, mb.ACCENT_TEXT, MUTED],
         "background": mb.PAPER, "foreground": BODY, "tableAccent": INK,
         "good": mb.GOOD, "neutral": MUTED, "bad": mb.BAD,
         "textClasses": {
@@ -663,7 +664,7 @@ def rmtree_retry(path: Path) -> None:
 
 RAIL_W = 176                       # every page widens by this and its content moves right
 PAGE_W = mb.CANVAS_W + RAIL_W
-RAIL_BG, RAIL_ACTIVE, RAIL_HOVER, RAIL_TEXT = NAVY, "#22355A", "#2C416B", "#C9CFDC"
+RAIL_BG, RAIL_ACTIVE, RAIL_HOVER, RAIL_TEXT = INK_FILL, "#3A3A3C", "#636366", "#D1D1D6"
 RAIL_PAGES = [("pgSummary", "Executive summary", "bars"), ("pgProducts", "Products & margin", "tag"),
               ("pgCustomers", "Customers & channels", "people"), ("pgRegions", "Regions & discounts", "globe"),
               ("pgDefinitions", "Metric definitions", "clipboard-check")]
@@ -672,11 +673,11 @@ RAIL_Y0, RAIL_STEP, RAIL_H = 100, 52, 44
 
 
 def rail_resources() -> dict[str, str]:
-    """Registered SVGs for the rail: the lit tile and each page's icon in light lines + gold."""
+    """Registered SVGs for the rail: the lit tile and each page's icon in light lines + orange."""
     out = {RAIL_TILE: (f"<svg xmlns='http://www.w3.org/2000/svg' width='{RAIL_W}' height='{RAIL_H}' "
                        f"viewBox='0 0 {RAIL_W} {RAIL_H}'><rect width='{RAIL_W}' height='{RAIL_H}' "
-                       f"fill='{RAIL_ACTIVE}'/><rect width='4' height='{RAIL_H}' fill='{GOLD}'/></svg>\n")}
-    out.update(milestone_icons.resources([i for _, _, i in RAIL_PAGES], stroke="#E8ECF3", accent=GOLD))
+                       f"fill='{RAIL_ACTIVE}'/><rect width='4' height='{RAIL_H}' fill='{ACCENT}'/></svg>\n")}
+    out.update(milestone_icons.resources([i for _, _, i in RAIL_PAGES], stroke="#E5E5EA", accent=ACCENT))
     return out
 
 
@@ -773,7 +774,7 @@ HOW_TO = {
     ],
 }
 
-THEME = rh.Theme(text=INK, muted=MUTED, rule=RULE, card=CARD, primary=NAVY, on_primary=CARD, soft=mb.PAPER,
+THEME = rh.Theme(text=INK, muted=MUTED, rule=RULE, card=CARD, primary=INK_FILL, on_primary=CARD, soft=mb.PAPER,
                  good=mb.GOOD, neutral=MUTED, bad=mb.BAD)
 
 REPORT_INFO = rh.ReportInfo(
@@ -812,12 +813,12 @@ REPORT_INFO = rh.ReportInfo(
         "A few visuals ignore a slicer on purpose; their subtitles say so.",
     ],
     colour_notes=[
-        "Navy is the reseller channel, gold the web shop (Internet).",
-        "Categories: Bikes navy, Components gold, Clothing slate, Accessories light grey.",
+        "Black is the reseller channel, orange the web shop (Internet).",
+        "Categories: Bikes black, Components orange, Clothing slate, Accessories light grey.",
         "Green rose and red fell on the prior year.",
-        "Where last year and this year sit side by side, light grey is last year and navy this year.",
-        "Heat-map cells: darker navy sold more.",
-        "On the KPI cards and the hover trend, the year on screen is navy.",
+        "Where last year and this year sit side by side, light grey is last year and black this year.",
+        "Heat-map cells: darker grey sold more.",
+        "On the KPI cards and the hover trend, the year on screen is black.",
         "Gross profit by model: grey bars lose money.",
     ],
 )

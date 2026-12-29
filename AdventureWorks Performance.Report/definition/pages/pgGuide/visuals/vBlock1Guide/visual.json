@@ -105,7 +105,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E3E7EF'"
+                      "Value": "'#E5E5EA'"
                     }
                   }
                 }
@@ -146,7 +146,7 @@
                     "value": "Filtering",
                     "textStyle": {
                       "fontSize": "11.0pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -169,7 +169,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -177,7 +177,7 @@
                     "value": "Fiscal year picks one year at a time. The report opens on FY2020.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -188,7 +188,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -196,7 +196,7 @@
                     "value": "Channel picks Internet or Reseller; with neither picked, both are shown.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -207,7 +207,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -215,7 +215,7 @@
                     "value": "Both stay set as you move between pages, the detail pages included.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -226,7 +226,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -234,7 +234,7 @@
                     "value": "Click a bar, tile, point or row to filter the rest of the page to it; click it again to clear.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -245,7 +245,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -253,7 +253,7 @@
                     "value": "A drill brings only the product, model or region. The year and channel stay as they were and can be changed on the detail page.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -264,7 +264,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -272,7 +272,7 @@
                     "value": "A few visuals ignore a slicer on purpose; their subtitles say so.",
                     "textStyle": {
                       "fontSize": "10.0pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]

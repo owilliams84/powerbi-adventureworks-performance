@@ -105,7 +105,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E3E7EF'"
+                      "Value": "'#E5E5EA'"
                     }
                   }
                 }
@@ -146,7 +146,7 @@
                     "value": "The data",
                     "textStyle": {
                       "fontSize": "11.0pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -169,7 +169,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -177,7 +177,7 @@
                     "value": "AdventureWorks is a fictional bike maker. The data is Microsoft's AdventureWorks Sales sample (MIT licence), not a real company.",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -188,7 +188,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -196,7 +196,7 @@
                     "value": "Fiscal years run July to June and are named for the year they end in: FY2020 is Jul 2019 to Jun 2020.",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -207,7 +207,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -215,7 +215,7 @@
                     "value": "The data ends on 15 June 2020, so FY2020 is compared with FY2019 to the same day, and June 2020 is half a month.",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -226,7 +226,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -234,7 +234,7 @@
                     "value": "Amounts are in pounds, converted from US dollars at a fixed $1 = \u00a30.79 for every year.",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -245,7 +245,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -253,7 +253,7 @@
                     "value": "Customers counts web customers and resellers together; everyone is new in FY2018, where the data starts.",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -264,7 +264,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -272,7 +272,7 @@
                     "value": "Resellers buy at close to cost: over the three years, reseller sales were 0.6% above standard cost.",
                     "textStyle": {
                       "fontSize": "10.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]

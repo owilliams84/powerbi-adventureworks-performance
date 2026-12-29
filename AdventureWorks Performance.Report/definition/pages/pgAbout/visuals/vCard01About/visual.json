@@ -105,7 +105,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E3E7EF'"
+                      "Value": "'#E5E5EA'"
                     }
                   }
                 }
@@ -146,7 +146,7 @@
                     "value": "01  ",
                     "textStyle": {
                       "fontSize": "9.0pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -154,7 +154,7 @@
                     "value": "EXECUTIVE SUMMARY",
                     "textStyle": {
                       "fontSize": "9.0pt",
-                      "color": "#667284",
+                      "color": "#636366",
                       "fontWeight": "bold"
                     }
                   }
@@ -177,7 +177,7 @@
                     "value": "How did the year go, against the year before?",
                     "textStyle": {
                       "fontSize": "13.0pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -200,7 +200,7 @@
                     "value": "For: ",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#667284",
+                      "color": "#636366",
                       "fontWeight": "bold"
                     }
                   },
@@ -208,7 +208,7 @@
                     "value": "Executives, for the year at a glance",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#667284"
+                      "color": "#636366"
                     }
                   }
                 ]
@@ -230,7 +230,7 @@
                     "value": "On this page",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#0A0917",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   }
@@ -242,7 +242,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -250,7 +250,7 @@
                     "value": "Six KPI cards with 36-month trends",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -261,7 +261,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -269,7 +269,7 @@
                     "value": "Monthly sales, all three years",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -280,7 +280,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -288,7 +288,7 @@
                     "value": "Seasonality",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -299,7 +299,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -307,7 +307,7 @@
                     "value": "What changed on the year before",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -318,7 +318,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -326,7 +326,7 @@
                     "value": "Where sales come from",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
@@ -337,7 +337,7 @@
                     "value": "\u2022  ",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#111F38",
+                      "color": "#000000",
                       "fontWeight": "bold"
                     }
                   },
@@ -345,7 +345,7 @@
                     "value": "Top regions",
                     "textStyle": {
                       "fontSize": "9.5pt",
-                      "color": "#0A0917"
+                      "color": "#000000"
                     }
                   }
                 ]
