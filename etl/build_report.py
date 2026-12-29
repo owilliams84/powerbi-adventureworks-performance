@@ -57,8 +57,8 @@ def dyn_chrome(title: str, subtitle_measure: str) -> dict:
     return mb.dynamic_chrome(lit(title), F.expr(subtitle_measure))
 
 
-def value_colours(table: str, col: str, mapping: dict, prop: str = "fill") -> list:
-    return [{"properties": {prop: colour(v)}, "selector": {"data": [{"scopeId": {"Comparison": {
+def value_colours(table: str, col: str, mapping: dict) -> list:
+    return [{"properties": {"fill": colour(v)}, "selector": {"data": [{"scopeId": {"Comparison": {
         "ComparisonKind": 0,
         "Left": {"Column": {"Expression": {"SourceRef": {"Entity": table}}, "Property": col}},
         "Right": lit(k)["expr"]}}}]}} for k, v in mapping.items()]
@@ -340,8 +340,7 @@ def page_customers():
         {"Category": [column("Product", "Category")], "Series": [column("Channel", "Channel")],
          "Y": [F.m("Sales")]},
         {"categoryAxis": mb.axis(), "valueAxis": obj(show=lit(False), showAxisTitle=lit(False)),
-         "legend": legend(), "labels": obj(show=lit(True), fontSize=lit(8.0), color=colour(CARD), labelPrecision=lit(0))
-         + value_colours("Channel", "Channel", {"Internet": INK, "Reseller": CARD}, "color"),
+         "legend": legend(), "labels": obj(show=lit(True), fontSize=lit(8.0), color=colour(CARD), labelPrecision=lit(0)),
          "dataPoint": value_colours("Channel", "Channel", CHANNEL_COLOURS)},
         chrome("Channel mix: share of each category's sales"),
         sort(column("Product", "Category"), "Ascending")))
