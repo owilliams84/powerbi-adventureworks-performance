@@ -22,6 +22,8 @@ from pathlib import Path
 import milestone_dictionary
 from dictionary_config import DICTIONARY
 
+import html_panels
+import milestone_html
 import milestone_icons
 import milestone_pbir as mb
 import report_help as rh
@@ -224,23 +226,10 @@ def page_summary():
         image_width=30.0, image_height=22.0, columns=[column("Date", "Month")]))
     v.append(hover_guard("vSeasonGuardSum", 816, 362, 600, 234, 611))
 
-    v.append(chart(
-        "vWaterfallSum", "waterfallChart", 24, 612, 452, 264, 620,
-        {"Category": [column("Product", "Category")], "Y": [F.m("Sales vs PY", "Change in sales")],
-         "Tooltips": [F.m("Sales"), F.m("Sales PY", "Prior year")]},
-        {"categoryAxis": obj(show=lit(True), showAxisTitle=lit(False), fontSize=lit(8.5), labelColor=colour(MUTED)),
-         "valueAxis": mb.axis(gridlines=True), "legend": legend(False), "labels": labels(True, 8.0, millions=True),
-         "sentimentColors": obj(increaseFill=colour(mb.GOOD), decreaseFill=colour(mb.BAD), totalFill=colour(INK_FILL))},
-        dyn_chrome("What changed on the year before", "Subtitle Waterfall"),
-        sort(column("Product", "Category"), "Ascending")))
-
-    v.append(report_tooltip(chart(
-        "vTreemapSum", "treemap", 492, 612, 452, 264, 630,
-        {"Group": [column("Product", "Category")], "Details": [column("Product", "Subcategory")],
-         "Values": [F.m("Sales")], "Tooltips": [F.m("Gross Margin %", "Gross margin")]},
-        {"legend": legend(False), "labels": obj(show=lit(True), fontSize=lit(8.0)),
-         "dataPoint": value_colours("Product", "Category", CATEGORY_COLOURS)},
-        chrome("Where sales come from", "Area is sales; colour is category. Hover for the trend, click to filter"))))
+    # From sales to profit, by channel: markup and measure in html_panels.py.
+    v.append(milestone_html.html(
+        "vProfitSum", 24, 612, 920, 264, 620, html_panels.ENTITY, html_panels.PROFIT_MEASURE, html_panels.PROFIT_CSS,
+        "Bars: each channel's sales, and beneath them the gross profit kept or lost.", "No sales match these choices."))
 
     v.append(report_tooltip(chart(
         "vRegionsSum", "barChart", 960, 612, 456, 264, 640,
@@ -752,7 +741,8 @@ ABOUT_PAGE, GUIDE_PAGE = "pgAbout", "pgGuide"
 HOW_TO = {
     "pgSummary": [
         "The monthly line and the seasonality grid show all three years: the year buttons don't change them.",
-        "Hover the treemap or a Top regions bar for the 36-month trend: sales, change, margin and orders.",
+        "Hover a Top regions bar for the 36-month trend: sales, change, margin and orders.",
+        "The channel bars follow the year and channel buttons, and anything clicked on the page.",
         "Right-click a region in Top regions, then Drill through > Region detail.",
     ],
     "pgProducts": [
@@ -851,7 +841,7 @@ def on_this_page(visuals: list[dict]) -> list[str]:
     and 100% bars) and not the SVG cards, so the list is built here. A title's explanation after
     a colon is dropped to keep each item to one line."""
     cards = sum(1 for v in visuals if v["name"].startswith("vCard"))
-    rows = []
+    rows = [(v["position"]["y"] // 40, v["position"]["x"], html_panels.TITLE) for v in visuals if v["name"] == "vProfitSum"]
     for v in visuals:
         if "query" not in v["visual"] or v["visual"]["visualType"] in ("advancedSlicerVisual", "slicer"):
             continue
@@ -921,6 +911,7 @@ def main() -> None:
         },
         "objects": {"section": [{"properties": {"verticalAlignment": lit("Top")}}],
                     "outspacePane": [{"properties": {"expanded": lit(False)}}]},
+        "publicCustomVisuals": [milestone_html.HTML_VISUAL],
         "resourcePackages": [
             {"name": "RegisteredResources", "type": "RegisteredResources",
              "items": [{"name": THEME_NAME, "path": THEME_NAME, "type": "CustomTheme"},

@@ -18,6 +18,7 @@ import sys
 import time
 from pathlib import Path
 
+import html_panels
 import milestone_dictionary
 from dictionary_config import DICTIONARY
 
@@ -852,6 +853,8 @@ def main() -> None:
 }}""")
     # The Metric definitions page: descriptions for every measure, three calculated tables over
     # the model's own metadata, and the page's measure table. Last, so it sees everything.
+    # Page 01's HTML panel. Before the dictionary, which lists every measure.
+    html_panels.install_model(DEFN, lambda *p: tag("html-panels", *p))
     milestone_dictionary.install_model(DEFN, DICTIONARY, lambda *p: tag("dictionary", *p))
     print(f"{len(tables)} tables, {sum(len(s['columns']) for s in TABLES.values())} columns, "
           f"{len(specs)} measures, {len(RELATIONSHIPS)} relationships -> {MODEL.name}")
