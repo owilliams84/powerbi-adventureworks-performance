@@ -6,7 +6,7 @@
     "y": 140,
     "z": 102,
     "width": 400,
-    "height": 659,
+    "height": 694,
     "tabOrder": 102
   },
   "visual": {
@@ -205,7 +205,26 @@
                     }
                   },
                   {
-                    "value": "Hover the treemap or a Top regions bar for the 36-month trend: sales, change, margin and orders.",
+                    "value": "Hover a Top regions bar for the 36-month trend: sales, change, margin and orders.",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#000000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "\u2022  ",
+                    "textStyle": {
+                      "fontSize": "10.0pt",
+                      "color": "#000000",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "The channel bars follow the year and channel buttons, and anything clicked on the page.",
                     "textStyle": {
                       "fontSize": "10.0pt",
                       "color": "#000000"

@@ -304,26 +304,7 @@
                     }
                   },
                   {
-                    "value": "What changed on the year before",
-                    "textStyle": {
-                      "fontSize": "9.5pt",
-                      "color": "#000000"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "\u2022  ",
-                    "textStyle": {
-                      "fontSize": "9.5pt",
-                      "color": "#000000",
-                      "fontWeight": "bold"
-                    }
-                  },
-                  {
-                    "value": "Where sales come from",
+                    "value": "What each channel sells, and what it keeps",
                     "textStyle": {
                       "fontSize": "9.5pt",
                       "color": "#000000"

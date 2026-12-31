@@ -62,12 +62,7 @@
     },
     {
       "source": "vMonthlySum",
-      "target": "vWaterfallSum",
-      "type": "DataFilter"
-    },
-    {
-      "source": "vMonthlySum",
-      "target": "vTreemapSum",
+      "target": "vProfitSum",
       "type": "DataFilter"
     },
     {
@@ -82,12 +77,7 @@
     },
     {
       "source": "vSeasonSum",
-      "target": "vWaterfallSum",
-      "type": "DataFilter"
-    },
-    {
-      "source": "vSeasonSum",
-      "target": "vTreemapSum",
+      "target": "vProfitSum",
       "type": "DataFilter"
     },
     {
@@ -96,42 +86,17 @@
       "type": "DataFilter"
     },
     {
-      "source": "vWaterfallSum",
+      "source": "vProfitSum",
       "target": "vMonthlySum",
       "type": "DataFilter"
     },
     {
-      "source": "vWaterfallSum",
+      "source": "vProfitSum",
       "target": "vSeasonSum",
       "type": "DataFilter"
     },
     {
-      "source": "vWaterfallSum",
-      "target": "vTreemapSum",
-      "type": "DataFilter"
-    },
-    {
-      "source": "vWaterfallSum",
-      "target": "vRegionsSum",
-      "type": "DataFilter"
-    },
-    {
-      "source": "vTreemapSum",
-      "target": "vMonthlySum",
-      "type": "DataFilter"
-    },
-    {
-      "source": "vTreemapSum",
-      "target": "vSeasonSum",
-      "type": "DataFilter"
-    },
-    {
-      "source": "vTreemapSum",
-      "target": "vWaterfallSum",
-      "type": "DataFilter"
-    },
-    {
-      "source": "vTreemapSum",
+      "source": "vProfitSum",
       "target": "vRegionsSum",
       "type": "DataFilter"
     },
@@ -147,12 +112,7 @@
     },
     {
       "source": "vRegionsSum",
-      "target": "vWaterfallSum",
-      "type": "DataFilter"
-    },
-    {
-      "source": "vRegionsSum",
-      "target": "vTreemapSum",
+      "target": "vProfitSum",
       "type": "DataFilter"
     }
   ]

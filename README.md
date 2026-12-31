@@ -7,19 +7,33 @@ house style. It is the native Power BI version of the d3.js dashboard in `../aw-
 |---|---|
 | 00 About | What the report answers, a card per page with a button to it, the data and its caveats, and a coverage line from a hidden measure |
 | 00 How to use | Getting around, filtering, what each page lets you do (drill-through and tooltips included), what the colours mean |
-| 01 Executive summary | Six KPI cards with 36-month sparklines, monthly sales by channel, a seasonality heat map, the year-on-year waterfall by category, a category treemap, top regions |
+| 01 Executive summary | Six KPI cards with 36-month sparklines, monthly sales by channel, a seasonality heat map, what each channel sells and what it keeps, top regions |
 | 02 Products & margin | Margin against sales by subcategory (log scatter), top 10 products, margin last year vs this year, the most and least profitable models, a subcategory table |
 | 03 Customers & channels | New vs returning customers, channel economics, channel mix by category, buyer type × category, sales by order size, top resellers |
 | 04 Regions & discounts | Region × category heat map, a regions table, growth by region, what discounts cost, volume-discount bands |
 | Product detail (drill-through) | Right-click a product or a model: KPI cards, monthly sales by channel, margin by month against the prior year, top regions, buyer types, every size and colour |
 | Region detail (drill-through) | Right-click a region: KPI cards, monthly sales by channel, category mix, top 10 products, category growth, growth in the biggest subcategories |
-| Tooltip: 36-month trend | Hover the treemap, the top regions bar or the scatter: sales, change, margin, orders and the monthly line with the year on screen in black |
+| Tooltip: 36-month trend | Hover the top regions bar or the scatter: sales, change, margin, orders and the monthly line with the year on screen in black |
 
 The drill-through and tooltip pages are hidden from the page tabs. A drill brings only the drilled field;
 the year and channel come across through the slicers' sync groups, so they can still be changed there.
 
 Comparisons are fiscal year (July to June) on fiscal year. The data ends on 15 June 2020, so FY2020 is
 compared with FY2019 **to the same day**.
+
+## What each channel keeps
+
+Page 01's channel panel is a DAX measure that returns HTML: each channel's sales as a bar, and under it the
+profit or loss left from them. It replaced the category treemap and the year-on-year waterfall.
+
+- **Drawn by [HTML Content Secure](https://html-content.com/)**, a free AppSource visual certified by
+  Microsoft: no scripts, nothing loaded from outside. Desktop downloads it when the report opens, so
+  the first open needs an internet connection.
+- **They do not sort, export or cross-filter.** The tables and slicers on the page are still native visuals.
+
+`etl/html_panels.py` holds the templates and the stylesheet. `etl/html_panels_preview.py` works every
+figure out again in pandas, draws the panels without Power BI and writes
+`etl/checks/verify_html_panels.dax`: 127 checks that the model returns exactly that HTML, for the slicer choices listed in the file.
 
 ## Metric definitions: the model documents itself
 
@@ -31,10 +45,10 @@ the description stored on it, its formula line by line, the measures it is built
 that calls it. It opens on `Sales PY`, the like-for-like prior fiscal year: fifteen lines, built
 from `Sales`, called by seven other measures.
 
-- 86 measures, all with a written description (58 had none before this page). The build fails on a
+- 88 measures, all with a written description (58 had none before this page). The build fails on a
   measure without one.
-- 119 calls from one measure to another, found in DAX by searching each formula for the other
-  names. The same parse written independently in Python finds the same 119.
+- 122 calls from one measure to another, found in DAX by searching each formula for the other
+  names. The same parse written independently in Python finds the same 122.
 - The formula is split into one row per line (`PATHITEM` over the line breaks) because a formula in
   a single cell cannot scroll.
 
